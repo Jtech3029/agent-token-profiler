@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Token Usage Profiler</title>
+<style>
+:root { color-scheme: dark; --bg:#0b0f17; --panel:#121826; --line:#232c3d; --text:#efefef; --muted:#9aa4b5;
+  --blue:#338ced; --amber:#f0a93b; --violet:#a78bfa; --green:#3fb97a; --slate:#64748b; --red:#ef6b6b; }
+* { box-sizing: border-box; }
+body { margin:0; background: radial-gradient(1200px 600px at 20% -10%, #17223a 0%, var(--bg) 60%); color:var(--text);
+  font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height:100vh; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0 0 22px; max-width: 760px; }
+a { color: var(--blue); text-decoration: none; } a:hover { text-decoration: underline; }
+.panel { background: color-mix(in srgb, var(--panel) 88%, transparent); border:1px solid var(--line); border-radius:14px; padding:16px; }
+button { font: inherit; color: var(--text); background:#1b2436; border:1px solid var(--line); border-radius:8px; padding:5px 11px; cursor:pointer; }
+button:hover { border-color: var(--blue); } button:disabled { opacity:.45; cursor:default; }
+button.primary { background: var(--blue); border-color: var(--blue); color:#06121f; font-weight:600; }
+input[type=text] { font: inherit; color: var(--text); background:#0e1422; border:1px solid var(--line); border-radius:8px; padding:5px 9px; width:90px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.foot { color: var(--muted); font-size: 13px; margin-top: 22px; }
+
+.controls { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; }
+.controls label { color: var(--muted); font-size:13px; }
+input[type=range] { width: min(420px, 60vw); accent-color: var(--blue); vertical-align: middle; }
+.kval { font-size: 30px; font-weight: 700; min-width: 3ch; display:inline-block; text-align:right; font-variant-numeric: tabular-nums; vertical-align: middle; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.seg button { border:0; border-radius:0; background:transparent; } .seg button.on { background: var(--blue); color:#06121f; font-weight:600; }
+.tiles { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin:16px 0; }
+@media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+.tile .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; } .tile .l { color: var(--muted); font-size: 12px; }
+h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 4px; font-weight:600; }
+.hint { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+#strip { display:flex; gap:2px; height:34px; }
+#strip div { background: var(--blue); border-radius:4px; min-width:2px; flex-basis:0; transition: flex-grow .35s ease, opacity .2s; }
+#strip:hover div { opacity:.45; } #strip div:hover, #strip div.hl { opacity:1; }
+#rows { max-height: 62vh; overflow:auto; margin-top:4px; }
+.r { display:grid; grid-template-columns: minmax(0, 1fr) 34% 84px; gap:12px; align-items:center; padding:3px 8px; border-radius:6px; }
+.r.new { animation: slide .45s ease-out; } .r.hl { background:#1b2740; }
+@keyframes slide { from { opacity:0; transform: translateY(-6px); background:#1f3a5f; } to { opacity:1; transform:none; background:transparent; } }
+.r .label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.r .mark { display:inline-block; width:18px; color: var(--muted); }
+.r .hidden { color: var(--muted); font-size:12px; margin-left:8px; }
+.r.open .label { color: var(--muted); }
+.r .track { height:10px; }
+.r .bar { height:10px; border-radius:0 4px 4px 0; background: var(--blue); min-width:2px; }
+.r.open .bar { background: transparent; border:1px solid #2c4a73; border-left:0; }
+.r .tok { text-align:right; font-variant-numeric: tabular-nums; } .r.open .tok { color: var(--muted); }
+#tip { position:fixed; pointer-events:none; background:#0e1422; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13px; display:none; z-index:5; max-width:320px; }
+#tip b { display:block; } #tip span { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where did the agent's tokens go?</h1>
+  <p class="sub">An AI agent's run is a tree of tasks, subtasks and tool calls, with thousands of lines. The
+  <a href="https://github.com/Jtech3029/agent-token-profiler">Agent Token Usage Profiler</a> picks the best
+  <b>k</b> lines to show: it opens up the parts of the tree where tokens are concentrated and leaves the rest folded,
+  so the lines you see carry as even a share as possible. Drag the slider.</p>
+
+  <div class="panel">
+    <div class="controls">
+      <div><label for="k">lines to show (k)</label><br>
+        <input type="range" id="k" min="1" max="150" value="12"> <span class="kval" id="kval">12</span></div>
+      <button class="primary" id="play">&#9654; Play</button>
+      <div><label>trace</label><br><span class="seg" id="traces"></span></div>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="panel tile"><div class="v" id="t-total">&ndash;</div><div class="l">tokens in the whole run</div></div>
+    <div class="panel tile"><div class="v" id="t-nodes">&ndash;</div><div class="l">lines in the full trace</div></div>
+    <div class="panel tile"><div class="v" id="t-big">&ndash;</div><div class="l">of all tokens sit in the biggest folded line</div></div>
+    <div class="panel tile"><div class="v" id="t-ms">&ndash;</div><div class="l">to find the optimal breakdown</div></div>
+  </div>
+
+  <div class="panel" style="margin-bottom:16px">
+    <h2>How evenly the tokens are split</h2>
+    <p class="hint">Each block is one line that is not opened up; its width is its tokens. The optimum keeps any one block from dominating.</p>
+    <div id="strip"></div>
+  </div>
+
+  <div class="panel">
+    <h2>The breakdown</h2>
+    <p class="hint"><span class="mono">&#9662;</span> opened up (its parts are listed below it) &nbsp; <span class="mono">&#9656;</span> folded (everything under it is summed into this line) &nbsp; <span class="mono">&middot;</span> a single step</p>
+    <div id="rows"></div>
+  </div>
+
+  <p class="foot">This page runs a JavaScript port of the tool's optimized O(m&middot;k) tree DP; the tool itself is C++.
+  Source and proof of optimality: <a href="https://github.com/Jtech3029/agent-token-profiler">github.com/Jtech3029/agent-token-profiler</a>.</p>
+</main>
+<div id="tip"></div>
+
+<script>
+// ---- the tree (same input format as the C++ tool)
+function parse(text) {
+  const label = [], depth = [], children = [], leaf = [], open = [];
+  let roots = 0;
+  for (const line of text.split('\n')) {
+    let t = line.trim();
+    if (!t) continue;
+    const indent = line.length - line.trimStart().length;
+    if (t.length >= 3 && t[0] === '[' && t[2] === ']') t = t.slice(3).trim();
+    while (open.length && open[open.length - 1][0] >= indent) open.pop();
+    const v = label.length;
+    const m = /(?:^|\s)(\d+)$/.exec(t);
+    label.push(t); depth.push(open.length); children.push([]); leaf.push(m ? Number(m[1]) : 0);
+    if (open.length) children[open[open.length - 1][1]].push(v); else roots++;
+    open.push([indent, v]);
+  }
+  if (roots !== 1) throw new Error('expected exactly one top-level line');
+  const n = label.length, post = [], stack = [0];
+  while (stack.length) { const v = stack.pop(); post.push(v); for (const c of children[v]) stack.push(c); }
+  post.reverse();
+  const w = new Float64Array(n), desc = new Int32Array(n);
+  for (const v of post) {
+    if (!children[v].length) { w[v] = leaf[v]; label[v] = label[v].replace(/\s+\d+$/, ''); }
+    else for (const c of children[v]) { w[v] += w[c]; desc[v] += 1 + desc[c]; }
+  }
+  return { n, label, depth, children, post, w, desc };
+}
+
+// ---- the optimized DP: f(v, b) = minimum Phi in v's subtree with at most b
+// lines below v. Each table is capped at min(k, descendants + 1) entries.
+function merge(soFar, child, K) {
+  const L = Math.min(K, soFar.length + child.length - 1);
+  const cost = new Float64Array(L).fill(Infinity), cb = new Int32Array(L), rb = new Int32Array(L);
+  for (let r = 0; r < soFar.length; r++)
+    for (let c = 0; c < child.length; c++) {
+      const b = r + c;
+      if (b >= L) break;
+      const x = soFar[r] + child[c];
+      if (x < cost[b]) { cost[b] = x; cb[b] = c; rb[b] = r; }
+    }
+  for (let b = 1; b < L; b++) if (cost[b - 1] <= cost[b]) { cost[b] = cost[b - 1]; cb[b] = cb[b - 1]; rb[b] = rb[b - 1]; }
+  return { cost, cb, rb };
+}
+function solve(tree, K) {
+  const minCost = new Array(tree.n), split = new Array(tree.n), steps = new Array(tree.n);
+  for (const v of tree.post) {
+    const kids = tree.children[v], whole = tree.w[v] * tree.w[v], len = Math.min(K, tree.desc[v] + 1);
+    const cost = new Float64Array(len).fill(whole), sp = new Uint8Array(len);
+    minCost[v] = cost; split[v] = sp; steps[v] = [];
+    if (!kids.length) continue;
+    let acc = new Float64Array(1);
+    for (const c of kids) { const s = merge(acc, minCost[c], K); steps[v].push(s); acc = s.cost; }
+    for (let b = kids.length; b < len; b++) {
+      const x = acc[Math.min(b - kids.length, acc.length - 1)];
+      if (x < whole) { cost[b] = x; sp[b] = 1; }
+    }
+  }
+  // Walk back from the root to find which lines the optimum shows.
+  const picked = new Uint8Array(tree.n); picked[0] = 1;
+  const todo = [[0, K - 1]];
+  while (todo.length) {
+    let [v, b] = todo.pop();
+    b = Math.min(b, minCost[v].length - 1);
+    if (!split[v][b]) continue;
+    const kids = tree.children[v];
+    let rest = b - kids.length;
+    for (let t = kids.length - 1; t >= 0; t--) {
+      const s = steps[v][t];
+      rest = Math.min(rest, s.cost.length - 1);
+      picked[kids[t]] = 1;
+      todo.push([kids[t], s.cb[rest]]);
+      rest = s.rb[rest];
+    }
+  }
+  const root = minCost[0];
+  return { picked, phi: root[Math.min(K - 1, root.length - 1)] };
+}
+
+// ---- the page
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const $ = id => document.getElementById(id);
+const TRACES = [['trace1.txt', 'Fix a failing test'], ['trace2.txt', 'A second run']];
+let tree = null, previous = new Set(), playing = null;
+
+function render() {
+  const K = Number($('k').value);
+  $('kval').textContent = K;
+  const t0 = performance.now();
+  const { picked, phi } = solve(tree, K);
+  const ms = performance.now() - t0;
+  document.body.dataset.phi = phi;
+
+  const total = tree.w[0], rows = $('rows'), strip = $('strip'), now = new Set();
+  rows.textContent = '';
+  const blocks = [];
+  let biggest = 0;
+  for (let v = 0; v < tree.n; v++) {
+    if (!picked[v]) continue;
+    now.add(v);
+    const kids = tree.children[v], open = kids.length > 0 && picked[kids[0]];
+    const row = document.createElement('div');
+    row.className = 'r' + (open ? ' open' : '') + (previous.size && !previous.has(v) ? ' new' : '');
+    row.dataset.v = v;
+    const lab = document.createElement('div'); lab.className = 'label'; lab.style.paddingLeft = tree.depth[v] * 18 + 'px';
+    const mark = document.createElement('span'); mark.className = 'mark mono'; mark.textContent = open ? '▾' : kids.length ? '▸' : '·';
+    lab.append(mark, tree.label[v]);
+    if (!open && kids.length) { const h = document.createElement('span'); h.className = 'hidden'; h.textContent = fmt(tree.desc[v]) + ' lines folded'; lab.appendChild(h); }
+    const track = document.createElement('div'); track.className = 'track';
+    const bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = (100 * tree.w[v] / total) + '%'; track.appendChild(bar);
+    const tok = document.createElement('div'); tok.className = 'tok'; tok.textContent = fmt(tree.w[v]);
+    row.append(lab, track, tok);
+    rows.appendChild(row);
+    if (!open) { blocks.push(v); biggest = Math.max(biggest, tree.w[v]); }
+  }
+  // Reuse strip blocks so widths animate.
+  while (strip.children.length > blocks.length) strip.lastChild.remove();
+  while (strip.children.length < blocks.length) strip.appendChild(document.createElement('div'));
+  blocks.forEach((v, i) => { const d = strip.children[i]; d.style.flexGrow = tree.w[v]; d.dataset.v = v; });
+  previous = now;
+
+  $('t-total').textContent = fmt(total);
+  $('t-nodes').textContent = fmt(tree.n);
+  $('t-big').textContent = (100 * biggest / total).toFixed(biggest / total < 0.1 ? 1 : 0) + '%';
+  $('t-ms').textContent = ms < 10 ? ms.toFixed(1) + ' ms' : Math.round(ms) + ' ms';
+}
+
+const tip = $('tip');
+function clearHover() { tip.style.display = 'none'; document.querySelectorAll('.hl').forEach(x => x.classList.remove('hl')); }
+function hover(e) {
+  const target = e.target.closest('[data-v]');
+  clearHover();
+  if (!target) return;
+  const v = Number(target.dataset.v);
+  document.querySelectorAll('[data-v="' + v + '"]').forEach(x => x.classList.add('hl'));
+  tip.textContent = '';
+  const b = document.createElement('b'); b.textContent = tree.label[v];
+  const s = document.createElement('span'); s.textContent = fmt(tree.w[v]) + ' tokens · ' + (100 * tree.w[v] / tree.w[0]).toFixed(1) + '% of the run';
+  tip.append(b, s);
+  tip.style.display = 'block';
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+}
+for (const id of ['strip', 'rows']) { $(id).addEventListener('mousemove', hover); $(id).addEventListener('mouseleave', clearHover); }
+
+function stop() { clearInterval(playing); playing = null; $('play').innerHTML = '&#9654; Play'; }
+$('play').onclick = () => {
+  if (playing) return stop();
+  $('play').innerHTML = '&#10073;&#10073; Pause';
+  if (Number($('k').value) >= 60) { $('k').value = 1; previous = new Set(); }
+  playing = setInterval(() => {
+    const k = Number($('k').value) + 1;
+    if (k > 60) return stop();
+    $('k').value = k; render();
+  }, 260);
+};
+$('k').addEventListener('input', () => { if (playing) stop(); render(); });
+
+async function load(i) {
+  [...$('traces').children].forEach((b, j) => b.classList.toggle('on', i === j));
+  const text = await (await fetch(TRACES[i][0])).text();
+  tree = parse(text); previous = new Set();
+  $('k').max = Math.min(150, tree.n);
+  render();
+}
+TRACES.forEach(([, name], i) => { const b = document.createElement('button'); b.textContent = name; b.onclick = () => { if (playing) stop(); load(i); }; $('traces').appendChild(b); });
+const params = new URLSearchParams(location.search);
+if (params.get('k')) { $('k').max = 1000; $('k').value = params.get('k'); }
+load(params.get('trace') === '2' ? 1 : 0).catch(err => { $('rows').textContent = 'Could not load the trace: ' + err; });
+</script>
+</body>
+</html>

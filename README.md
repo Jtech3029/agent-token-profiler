@@ -5,6 +5,9 @@ calls, and a token count on every leaf. A real trace has thousands of lines,
 which is too many to read. This tool condenses one into a breakdown of at most
 `k` lines that shows where the tokens went.
 
+**[Try it in your browser](https://jtech3029.github.io/agent-token-profiler/)**: drag a slider for `k` and watch the
+breakdown open up where the tokens are.
+
 ```
 $ ./token_profiler 8 < traces/trace1.txt
 [-] fix failing test in auth module
@@ -118,6 +121,7 @@ src/
                     [[deprecated]] methods, used only by --raw to cross-check
     greedy.h/.cpp   class Greedy : Solver, heuristic (O(m log m))
 writeup/            dp_writeup.tex / .pdf: recurrence, runtime, correctness proof
+docs/               the interactive page (GitHub Pages); a JavaScript port of the DP
 traces/             sample traces; optimal/ has reference breakdowns for
                     trace1 and trace2 at k = 16, 64, 256
 ```

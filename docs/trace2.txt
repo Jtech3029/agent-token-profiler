@@ -1,0 +1,1045 @@
+[-] fix failing test in auth module
+  [-] investigate failing test
+    [-] check request handling
+      [-] check request handling
+        [-] verify proposed fix
+          [ ] run focused test 54
+          [ ] check edge case 95
+          [-] isolate regression
+            [ ] check dependency versions 24
+            [ ] inspect return value 15
+            [ ] compare expected output 7
+            [ ] inspect return value 15
+            [ ] read auth/session.py 18
+            [ ] inspect return value 32
+            [ ] run regression test 13
+          [-] review authentication flow
+            [ ] read request handler 52
+            [ ] run regression test 85
+        [-] inspect error handling
+          [ ] check edge case 18
+          [ ] review error log 30
+          [ ] inspect recent changes 25
+          [ ] review error log 39
+        [-] check cache behavior
+          [ ] review error log 68
+          [-] isolate regression
+            [ ] read auth/session.py 27
+            [ ] read auth/session.py 33
+            [ ] inspect recent changes 7
+          [ ] check test setup 55
+          [ ] inspect recent changes 65
+          [ ] read request handler 36
+        [-] inspect error handling
+          [ ] review error log 37
+          [ ] run focused test 5
+          [ ] review error log 24
+          [ ] run focused test 39
+          [ ] compare expected output 19
+          [ ] compare expected output 12
+          [ ] read auth/session.py 32
+          [ ] run focused test 15
+      [-] verify proposed fix
+        [-] review authentication flow
+          [-] review authentication flow
+            [ ] review error log 90
+            [ ] review error log 45
+            [ ] inspect recent changes 31
+            [ ] review error log 47
+          [-] review authentication flow
+            [-] check cache behavior
+              [-] inspect error handling
+                [ ] check edge case 54
+                [ ] review error log 23
+                [ ] inspect recent changes 55
+                [ ] inspect return value 28
+                [ ] inspect recent changes 21
+                [ ] inspect recent changes 55
+                [ ] check test setup 29
+                [ ] run focused test 29
+              [-] inspect error handling
+                [-] check cache behavior
+                  [ ] run regression test 15
+                  [ ] review error log 22
+                  [ ] compare expected output 18
+                  [ ] check test setup 16
+                  [ ] check dependency versions 9
+                [ ] check test setup 55
+                [-] verify proposed fix
+                  [ ] run regression test 46
+                  [ ] check test setup 63
+                [ ] check test setup 64
+            [-] verify proposed fix
+              [ ] inspect return value 40
+              [ ] check edge case 23
+              [ ] review error log 29
+              [ ] check edge case 28
+              [ ] check test setup 57
+            [-] check cache behavior
+              [ ] run regression test 61
+              [ ] compare expected output 142
+              [-] verify proposed fix
+                [ ] check edge case 35
+                [ ] run focused test 41
+                [ ] inspect return value 24
+            [ ] check dependency versions 72
+            [-] check cache behavior
+              [ ] check dependency versions 57
+              [ ] check dependency versions 25
+              [ ] check edge case 23
+        [-] inspect error handling
+          [-] isolate regression
+            [ ] check edge case 108
+            [ ] compare expected output 40
+            [ ] check test setup 76
+            [ ] review error log 62
+          [-] verify proposed fix
+            [-] check request handling
+              [ ] inspect recent changes 17
+              [ ] check edge case 36
+              [ ] read auth/session.py 64
+            [ ] compare expected output 7
+            [ ] check edge case 19
+          [-] check request handling
+            [ ] read auth/session.py 86
+            [ ] inspect return value 83
+            [-] investigate failing test
+              [ ] check dependency versions 9
+              [ ] inspect return value 5
+              [ ] compare expected output 7
+              [ ] run regression test 11
+              [ ] inspect failing assertion 23
+              [ ] review error log 7
+              [ ] run focused test 19
+              [ ] check dependency versions 24
+            [-] trace session behavior
+              [ ] compare expected output 34
+              [ ] read auth/session.py 36
+              [ ] read request handler 25
+              [ ] check edge case 25
+      [-] investigate failing test
+        [-] investigate failing test
+          [-] verify proposed fix
+            [ ] inspect recent changes 57
+            [ ] run focused test 14
+            [ ] compare expected output 32
+            [ ] run regression test 68
+            [ ] read auth/session.py 9
+            [ ] inspect failing assertion 36
+          [-] check request handling
+            [-] check request handling
+              [ ] read auth/session.py 57
+              [ ] read auth/session.py 21
+              [ ] check edge case 115
+              [ ] read auth/session.py 60
+            [-] verify proposed fix
+              [ ] check dependency versions 8
+              [ ] run focused test 34
+              [ ] run focused test 26
+              [ ] check edge case 74
+              [ ] run focused test 34
+            [ ] review error log 18
+        [-] investigate failing test
+          [ ] read request handler 88
+          [ ] inspect return value 33
+          [-] investigate failing test
+            [ ] compare expected output 41
+            [ ] run focused test 28
+            [ ] read auth/session.py 103
+          [-] investigate failing test
+            [ ] inspect recent changes 35
+            [ ] inspect return value 12
+            [ ] run regression test 17
+            [ ] check edge case 44
+          [-] check request handling
+            [ ] check dependency versions 84
+            [ ] inspect recent changes 35
+        [-] check cache behavior
+          [ ] read auth/session.py 51
+          [ ] check dependency versions 19
+          [ ] check test setup 62
+          [ ] review error log 60
+          [-] investigate failing test
+            [ ] check dependency versions 47
+            [ ] read request handler 56
+            [ ] inspect return value 10
+          [ ] check edge case 88
+        [-] review authentication flow
+          [-] check cache behavior
+            [ ] compare expected output 102
+            [-] check request handling
+              [-] verify proposed fix
+                [ ] inspect failing assertion 22
+                [ ] read auth/session.py 10
+                [ ] check test setup 15
+                [ ] run focused test 10
+                [ ] review error log 30
+                [ ] inspect return value 8
+                [ ] read request handler 15
+              [ ] check test setup 27
+              [ ] review error log 50
+              [ ] inspect recent changes 67
+          [-] review authentication flow
+            [-] verify proposed fix
+              [ ] check dependency versions 6
+              [-] isolate regression
+                [ ] inspect return value 25
+                [ ] read request handler 8
+                [ ] run regression test 49
+                [ ] read auth/session.py 42
+                [ ] check edge case 13
+              [ ] review error log 14
+            [-] review authentication flow
+              [-] investigate failing test
+                [ ] check dependency versions 26
+                [ ] read auth/session.py 13
+                [ ] run focused test 16
+                [ ] run focused test 38
+                [ ] run focused test 18
+                [ ] inspect failing assertion 41
+              [ ] check test setup 9
+              [ ] run regression test 25
+            [-] trace session behavior
+              [ ] review error log 62
+              [ ] check edge case 55
+              [ ] read auth/session.py 49
+              [ ] compare expected output 38
+              [ ] compare expected output 48
+            [ ] check edge case 143
+    [-] check cache behavior
+      [-] check request handling
+        [ ] check dependency versions 65
+        [-] check request handling
+          [ ] inspect return value 7
+          [ ] compare expected output 112
+          [ ] inspect return value 5
+          [ ] inspect return value 12
+        [ ] check edge case 31
+        [ ] inspect recent changes 14
+        [ ] check dependency versions 24
+        [ ] run regression test 49
+        [-] inspect error handling
+          [ ] check dependency versions 57
+          [-] investigate failing test
+            [ ] run focused test 63
+            [ ] read auth/session.py 76
+            [ ] read request handler 19
+            [ ] read request handler 24
+            [ ] run focused test 30
+          [ ] inspect failing assertion 110
+          [-] check request handling
+            [-] trace session behavior
+              [ ] inspect failing assertion 35
+              [ ] inspect failing assertion 17
+              [ ] read auth/session.py 66
+            [ ] run focused test 63
+          [ ] compare expected output 57
+          [ ] inspect failing assertion 142
+          [ ] compare expected output 93
+      [-] investigate failing test
+        [ ] review error log 76
+        [-] check cache behavior
+          [ ] check test setup 4
+          [ ] check dependency versions 4
+          [-] inspect error handling
+            [ ] compare expected output 2
+            [ ] run regression test 106
+            [ ] compare expected output 1
+            [ ] check edge case 2
+            [ ] read request handler 5
+            [ ] read request handler 3
+            [ ] review error log 3
+            [ ] read auth/session.py 4
+          [ ] inspect return value 3
+          [ ] inspect return value 9
+          [ ] read auth/session.py 5
+          [ ] read request handler 5
+        [ ] review error log 115
+        [ ] inspect return value 59
+      [-] review authentication flow
+        [-] check request handling
+          [ ] run regression test 56
+          [ ] check test setup 81
+          [-] verify proposed fix
+            [ ] read auth/session.py 26
+            [ ] review error log 5
+            [ ] inspect failing assertion 42
+        [-] verify proposed fix
+          [-] isolate regression
+            [ ] check edge case 62
+            [ ] inspect recent changes 96
+            [ ] check dependency versions 53
+            [ ] read auth/session.py 128
+          [-] inspect error handling
+            [ ] inspect failing assertion 30
+            [ ] inspect failing assertion 41
+            [ ] check dependency versions 17
+            [ ] compare expected output 39
+            [ ] run regression test 12
+            [ ] read auth/session.py 39
+            [ ] check test setup 28
+            [ ] read auth/session.py 30
+          [-] inspect error handling
+            [ ] run regression test 18
+            [-] check cache behavior
+              [ ] check test setup 28
+              [ ] compare expected output 39
+              [ ] inspect return value 72
+            [ ] inspect return value 37
+        [-] check request handling
+          [ ] read auth/session.py 15
+          [ ] check dependency versions 135
+          [ ] read auth/session.py 23
+          [ ] inspect recent changes 6
+          [ ] check dependency versions 13
+        [-] check request handling
+          [ ] compare expected output 76
+          [ ] check test setup 34
+          [ ] compare expected output 53
+          [ ] inspect failing assertion 35
+          [ ] inspect return value 54
+          [ ] inspect recent changes 94
+          [ ] read request handler 36
+      [-] check cache behavior
+        [ ] run focused test 80
+        [ ] inspect recent changes 34
+        [ ] read request handler 16
+        [ ] inspect failing assertion 23
+        [ ] check dependency versions 102
+        [ ] inspect failing assertion 42
+    [-] check request handling
+      [-] check request handling
+        [-] verify proposed fix
+          [ ] run regression test 52
+          [-] inspect error handling
+            [ ] compare expected output 41
+            [ ] check edge case 26
+            [ ] inspect failing assertion 51
+          [ ] read auth/session.py 55
+          [ ] inspect return value 28
+          [-] check cache behavior
+            [ ] read auth/session.py 17
+            [ ] check edge case 10
+            [ ] check edge case 3
+            [-] check cache behavior
+              [ ] check dependency versions 31
+              [ ] inspect recent changes 65
+              [ ] check test setup 42
+        [-] review authentication flow
+          [ ] inspect recent changes 48
+          [ ] check dependency versions 10
+          [ ] check test setup 60
+          [ ] review error log 71
+          [ ] check test setup 16
+          [ ] check edge case 34
+          [ ] check edge case 30
+        [-] inspect error handling
+          [ ] check test setup 56
+          [-] isolate regression
+            [ ] read request handler 53
+            [ ] compare expected output 70
+        [-] review authentication flow
+          [-] check cache behavior
+            [ ] inspect return value 54
+            [ ] check dependency versions 41
+            [ ] review error log 53
+            [ ] read request handler 45
+          [ ] check edge case 75
+          [-] check request handling
+            [ ] inspect return value 14
+            [ ] check edge case 54
+            [ ] inspect return value 13
+            [ ] inspect failing assertion 30
+            [ ] inspect failing assertion 16
+        [-] verify proposed fix
+          [ ] run focused test 132
+          [ ] review error log 38
+          [-] review authentication flow
+            [ ] read request handler 77
+            [ ] inspect failing assertion 11
+          [ ] inspect failing assertion 73
+          [ ] run regression test 56
+          [ ] run regression test 52
+          [ ] read auth/session.py 56
+      [-] review authentication flow
+        [-] isolate regression
+          [ ] read request handler 68
+          [ ] compare expected output 61
+          [ ] check edge case 64
+          [ ] run regression test 31
+          [ ] run regression test 34
+          [ ] inspect recent changes 56
+          [ ] check test setup 75
+        [-] review authentication flow
+          [ ] review error log 19
+          [ ] check dependency versions 48
+          [ ] inspect failing assertion 73
+          [ ] run focused test 31
+          [ ] review error log 36
+          [ ] read request handler 36
+        [-] check request handling
+          [-] verify proposed fix
+            [ ] review error log 25
+            [ ] compare expected output 14
+            [ ] check edge case 16
+            [ ] review error log 90
+            [ ] check dependency versions 19
+            [ ] run focused test 26
+          [ ] run focused test 43
+        [-] check cache behavior
+          [ ] check edge case 17
+          [ ] compare expected output 36
+          [ ] read request handler 27
+          [-] verify proposed fix
+            [-] review authentication flow
+              [-] check cache behavior
+                [ ] check test setup 56
+                [ ] check edge case 17
+                [ ] read auth/session.py 20
+                [ ] inspect return value 21
+                [ ] read request handler 23
+                [ ] check edge case 50
+              [ ] run focused test 70
+            [-] inspect error handling
+              [-] investigate failing test
+                [ ] check test setup 23
+                [ ] check dependency versions 6
+                [ ] read request handler 15
+                [ ] check dependency versions 9
+                [ ] check edge case 19
+                [ ] check edge case 9
+                [ ] read request handler 10
+              [ ] check edge case 59
+              [-] check cache behavior
+                [ ] inspect recent changes 25
+                [ ] review error log 60
+            [ ] inspect recent changes 55
+          [ ] check edge case 50
+          [ ] check edge case 22
+        [-] check request handling
+          [ ] check edge case 31
+          [ ] compare expected output 38
+          [ ] review error log 45
+          [ ] inspect return value 62
+          [ ] compare expected output 34
+          [ ] read request handler 38
+          [ ] run regression test 18
+        [-] inspect error handling
+          [ ] run regression test 4
+          [ ] read auth/session.py 3
+          [ ] inspect recent changes 6
+          [ ] check test setup 17
+          [ ] review error log 9
+          [-] check cache behavior
+            [ ] run regression test 11
+            [ ] run focused test 18
+            [ ] inspect failing assertion 24
+            [ ] read auth/session.py 16
+            [ ] read request handler 23
+            [ ] compare expected output 12
+            [ ] check edge case 17
+        [-] inspect error handling
+          [ ] compare expected output 51
+          [ ] inspect failing assertion 71
+          [ ] read request handler 53
+          [ ] review error log 19
+          [ ] compare expected output 17
+          [ ] check dependency versions 92
+      [-] trace session behavior
+        [-] check cache behavior
+          [ ] inspect return value 83
+          [ ] run focused test 75
+          [ ] read auth/session.py 73
+          [ ] inspect return value 75
+          [ ] run regression test 68
+          [ ] read request handler 24
+          [ ] check test setup 48
+        [-] isolate regression
+          [ ] review error log 18
+          [ ] inspect return value 32
+          [ ] run focused test 50
+          [ ] check test setup 54
+        [-] trace session behavior
+          [ ] inspect failing assertion 85
+          [ ] inspect recent changes 113
+          [ ] read auth/session.py 92
+        [ ] check test setup 148
+        [-] check request handling
+          [ ] inspect return value 7
+          [ ] check test setup 100
+          [ ] run regression test 5
+          [ ] inspect recent changes 6
+          [ ] check test setup 4
+          [ ] check dependency versions 8
+          [ ] review error log 5
+        [-] check cache behavior
+          [ ] read auth/session.py 52
+          [ ] inspect failing assertion 46
+          [ ] inspect return value 26
+          [ ] inspect recent changes 52
+        [ ] run focused test 64
+        [-] inspect error handling
+          [ ] check dependency versions 24
+          [-] review authentication flow
+            [-] investigate failing test
+              [-] review authentication flow
+                [-] check cache behavior
+                  [ ] read request handler 64
+                  [ ] check test setup 112
+                  [ ] run regression test 45
+                [ ] check dependency versions 10
+                [ ] run focused test 5
+                [ ] read auth/session.py 13
+                [ ] check dependency versions 13
+                [ ] review error log 25
+              [ ] check test setup 8
+              [ ] read auth/session.py 23
+              [ ] inspect recent changes 6
+              [ ] read auth/session.py 19
+              [ ] review error log 8
+            [ ] read request handler 78
+          [ ] inspect return value 104
+          [ ] check test setup 17
+      [-] trace session behavior
+        [-] isolate regression
+          [ ] check test setup 65
+          [ ] run regression test 101
+          [ ] run focused test 138
+        [-] check cache behavior
+          [ ] check edge case 78
+          [ ] review error log 57
+          [ ] check edge case 39
+        [ ] check dependency versions 117
+        [ ] inspect failing assertion 77
+        [ ] check dependency versions 52
+        [ ] inspect recent changes 84
+      [-] isolate regression
+        [ ] inspect recent changes 81
+        [-] isolate regression
+          [ ] run regression test 20
+          [ ] run regression test 37
+          [ ] read request handler 26
+        [-] check request handling
+          [ ] review error log 55
+          [ ] run regression test 56
+          [ ] compare expected output 30
+        [ ] read request handler 118
+        [-] review authentication flow
+          [ ] review error log 124
+          [ ] run regression test 103
+          [-] check request handling
+            [ ] check dependency versions 90
+            [ ] read auth/session.py 8
+            [ ] compare expected output 4
+            [ ] check test setup 4
+            [ ] review error log 11
+            [ ] compare expected output 3
+        [-] isolate regression
+          [ ] read auth/session.py 71
+          [ ] inspect failing assertion 37
+          [ ] inspect failing assertion 45
+          [ ] run regression test 49
+          [ ] read request handler 10
+    [-] verify proposed fix
+      [-] trace session behavior
+        [ ] inspect recent changes 26
+        [ ] inspect recent changes 15
+        [ ] inspect failing assertion 27
+        [ ] inspect recent changes 17
+        [ ] check test setup 15
+        [ ] inspect recent changes 12
+        [ ] run focused test 17
+        [ ] check test setup 11
+      [-] check cache behavior
+        [-] isolate regression
+          [ ] check test setup 21
+          [ ] run focused test 30
+          [ ] check edge case 59
+        [ ] check test setup 56
+        [ ] run regression test 62
+        [-] trace session behavior
+          [ ] check dependency versions 81
+          [ ] inspect recent changes 52
+          [ ] run focused test 52
+        [ ] inspect failing assertion 122
+        [-] trace session behavior
+          [ ] check test setup 23
+          [ ] compare expected output 25
+          [ ] run regression test 47
+        [ ] inspect recent changes 76
+      [-] review authentication flow
+        [ ] inspect recent changes 42
+        [ ] run focused test 40
+        [-] review authentication flow
+          [ ] compare expected output 43
+          [ ] check dependency versions 33
+          [-] inspect error handling
+            [-] inspect error handling
+              [ ] check edge case 5
+              [ ] inspect recent changes 8
+              [ ] check dependency versions 8
+              [-] verify proposed fix
+                [ ] check edge case 15
+                [ ] read request handler 13
+                [ ] check edge case 30
+                [ ] check edge case 47
+            [-] isolate regression
+              [ ] review error log 21
+              [ ] inspect return value 13
+              [ ] run regression test 11
+              [ ] run regression test 27
+              [ ] inspect failing assertion 27
+            [ ] inspect recent changes 48
+            [ ] check dependency versions 78
+            [-] inspect error handling
+              [ ] check test setup 28
+              [ ] run focused test 26
+              [ ] check dependency versions 37
+              [ ] inspect recent changes 21
+    [-] check cache behavior
+      [-] check cache behavior
+        [-] check request handling
+          [ ] run focused test 34
+          [-] verify proposed fix
+            [-] inspect error handling
+              [ ] run focused test 63
+              [ ] read auth/session.py 62
+            [ ] inspect failing assertion 107
+            [ ] inspect recent changes 89
+            [ ] run focused test 46
+          [ ] inspect recent changes 35
+          [ ] inspect failing assertion 32
+        [ ] check edge case 34
+        [ ] run regression test 80
+        [ ] read request handler 18
+        [ ] read auth/session.py 56
+      [-] verify proposed fix
+        [ ] compare expected output 65
+        [ ] inspect return value 57
+        [ ] read request handler 39
+        [ ] review error log 80
+      [-] isolate regression
+        [-] check cache behavior
+          [-] review authentication flow
+            [ ] inspect recent changes 61
+            [ ] inspect recent changes 73
+            [ ] compare expected output 60
+          [-] check cache behavior
+            [ ] inspect failing assertion 53
+            [-] review authentication flow
+              [ ] compare expected output 76
+              [ ] inspect recent changes 85
+              [ ] check dependency versions 40
+          [-] review authentication flow
+            [-] inspect error handling
+              [ ] inspect recent changes 9
+              [ ] check dependency versions 5
+              [-] check request handling
+                [ ] inspect recent changes 36
+                [ ] compare expected output 14
+                [ ] compare expected output 19
+                [ ] check edge case 72
+              [ ] compare expected output 6
+              [ ] check edge case 10
+              [ ] inspect return value 5
+              [ ] read auth/session.py 7
+              [ ] inspect recent changes 4
+            [-] verify proposed fix
+              [ ] run regression test 96
+              [ ] inspect return value 85
+              [ ] read auth/session.py 35
+        [ ] run focused test 87
+        [ ] run focused test 44
+        [ ] inspect failing assertion 28
+        [ ] read request handler 46
+      [ ] check test setup 77
+      [-] isolate regression
+        [-] review authentication flow
+          [ ] inspect recent changes 70
+          [-] check request handling
+            [ ] inspect recent changes 10
+            [ ] run regression test 22
+            [ ] check edge case 11
+            [ ] inspect return value 16
+            [ ] read request handler 6
+            [ ] compare expected output 10
+          [ ] read auth/session.py 79
+        [-] inspect error handling
+          [ ] check test setup 107
+          [-] check cache behavior
+            [ ] inspect return value 6
+            [ ] inspect recent changes 4
+            [ ] review error log 4
+            [ ] inspect return value 101
+            [ ] inspect return value 4
+          [-] check request handling
+            [ ] inspect return value 8
+            [ ] review error log 17
+            [ ] review error log 63
+          [-] check cache behavior
+            [ ] read request handler 24
+            [ ] check edge case 37
+            [ ] check test setup 41
+            [ ] run focused test 15
+          [-] inspect error handling
+            [ ] read request handler 9
+            [ ] review error log 15
+            [ ] check test setup 11
+            [ ] read auth/session.py 10
+            [ ] inspect failing assertion 14
+            [ ] check test setup 7
+            [ ] inspect return value 9
+            [ ] run focused test 12
+      [-] check request handling
+        [ ] run regression test 47
+        [-] review authentication flow
+          [ ] inspect failing assertion 22
+          [ ] read request handler 5
+          [ ] check dependency versions 3
+          [ ] check test setup 6
+          [ ] check edge case 12
+          [ ] read auth/session.py 14
+          [ ] check dependency versions 140
+        [ ] inspect failing assertion 71
+      [-] verify proposed fix
+        [-] trace session behavior
+          [-] review authentication flow
+            [-] investigate failing test
+              [ ] run focused test 36
+              [ ] read request handler 11
+              [ ] run regression test 32
+              [ ] inspect failing assertion 4
+              [ ] inspect recent changes 18
+              [ ] run regression test 54
+              [ ] check test setup 5
+            [ ] read auth/session.py 58
+            [ ] check test setup 66
+            [-] trace session behavior
+              [ ] inspect failing assertion 65
+              [ ] check test setup 89
+            [ ] run focused test 68
+            [ ] review error log 104
+          [-] investigate failing test
+            [ ] run focused test 83
+            [-] investigate failing test
+              [-] investigate failing test
+                [ ] compare expected output 20
+                [-] investigate failing test
+                  [ ] review error log 25
+                  [ ] inspect recent changes 56
+                  [ ] run regression test 27
+                [ ] review error log 15
+              [ ] compare expected output 30
+        [-] review authentication flow
+          [ ] inspect recent changes 52
+          [ ] check test setup 69
+          [ ] read auth/session.py 73
+          [ ] run focused test 37
+          [ ] review error log 34
+      [-] check request handling
+        [ ] compare expected output 143
+        [ ] inspect failing assertion 146
+        [-] check cache behavior
+          [ ] compare expected output 33
+          [ ] read auth/session.py 38
+          [ ] inspect return value 34
+  [-] trace session behavior
+    [-] inspect error handling
+      [-] verify proposed fix
+        [-] inspect error handling
+          [ ] check edge case 26
+          [ ] review error log 78
+          [ ] review error log 44
+        [-] review authentication flow
+          [-] check request handling
+            [-] review authentication flow
+              [ ] run regression test 5
+              [ ] compare expected output 143
+              [ ] run focused test 12
+              [ ] read request handler 5
+            [-] trace session behavior
+              [ ] check dependency versions 11
+              [ ] inspect recent changes 17
+              [ ] read request handler 22
+              [ ] run focused test 9
+              [ ] read request handler 15
+              [ ] run focused test 15
+            [ ] read request handler 49
+          [-] verify proposed fix
+            [ ] check dependency versions 55
+            [ ] inspect failing assertion 69
+            [ ] review error log 93
+          [-] check request handling
+            [ ] check test setup 21
+            [ ] check dependency versions 40
+            [ ] check dependency versions 12
+            [ ] review error log 17
+            [ ] check test setup 47
+            [ ] check dependency versions 12
+          [-] trace session behavior
+            [-] inspect error handling
+              [ ] check edge case 9
+              [ ] run focused test 7
+              [ ] check edge case 13
+              [ ] review error log 8
+              [ ] run regression test 12
+              [ ] inspect failing assertion 19
+              [ ] read auth/session.py 28
+            [-] trace session behavior
+              [ ] compare expected output 25
+              [ ] compare expected output 24
+              [ ] read request handler 36
+            [ ] inspect return value 29
+        [-] investigate failing test
+          [-] review authentication flow
+            [ ] run regression test 49
+            [ ] read auth/session.py 62
+            [ ] check edge case 84
+          [-] isolate regression
+            [ ] check edge case 50
+            [ ] check edge case 22
+            [-] check cache behavior
+              [ ] review error log 66
+              [ ] read auth/session.py 35
+              [ ] check edge case 52
+            [ ] compare expected output 79
+            [-] review authentication flow
+              [ ] inspect return value 4
+              [ ] inspect recent changes 6
+              [ ] read auth/session.py 7
+              [ ] check edge case 5
+              [ ] compare expected output 3
+              [ ] inspect failing assertion 91
+              [ ] run focused test 9
+            [ ] run regression test 83
+            [ ] check edge case 33
+            [ ] review error log 24
+        [-] review authentication flow
+          [ ] inspect failing assertion 156
+          [ ] run regression test 24
+          [ ] check test setup 24
+      [-] isolate regression
+        [ ] compare expected output 7
+        [ ] run focused test 27
+        [-] verify proposed fix
+          [ ] check edge case 58
+          [-] isolate regression
+            [ ] review error log 67
+            [-] check request handling
+              [ ] read request handler 62
+              [-] inspect error handling
+                [ ] run regression test 24
+                [ ] check edge case 28
+                [ ] read auth/session.py 16
+                [ ] check test setup 21
+                [ ] check dependency versions 29
+              [ ] run regression test 15
+            [ ] inspect failing assertion 188
+            [ ] run regression test 118
+          [ ] check edge case 53
+          [ ] check edge case 126
+        [ ] check dependency versions 39
+        [ ] read auth/session.py 68
+        [ ] compare expected output 18
+      [-] inspect error handling
+        [-] verify proposed fix
+          [ ] check dependency versions 94
+          [ ] review error log 104
+          [ ] check edge case 57
+          [ ] read request handler 49
+        [-] trace session behavior
+          [ ] read request handler 13
+          [ ] run focused test 31
+          [ ] check edge case 13
+          [ ] run focused test 15
+          [ ] check test setup 33
+          [ ] check test setup 31
+          [ ] inspect recent changes 50
+        [-] inspect error handling
+          [ ] check test setup 18
+          [ ] inspect return value 74
+          [ ] check dependency versions 70
+          [ ] inspect return value 11
+          [ ] compare expected output 35
+          [ ] inspect return value 55
+        [-] check cache behavior
+          [-] check cache behavior
+            [ ] compare expected output 39
+            [ ] check test setup 104
+            [ ] inspect return value 37
+          [ ] inspect recent changes 112
+          [ ] check dependency versions 74
+        [-] check request handling
+          [ ] run focused test 60
+          [-] verify proposed fix
+            [ ] inspect return value 15
+            [ ] run regression test 28
+            [ ] check test setup 31
+            [ ] compare expected output 21
+            [ ] inspect return value 23
+            [ ] run regression test 29
+          [-] review authentication flow
+            [ ] run regression test 15
+            [ ] check dependency versions 26
+            [ ] compare expected output 3
+            [ ] review error log 15
+            [ ] check dependency versions 23
+            [ ] inspect failing assertion 9
+            [ ] read auth/session.py 17
+        [-] investigate failing test
+          [-] trace session behavior
+            [ ] inspect recent changes 24
+            [ ] read auth/session.py 65
+            [ ] inspect recent changes 99
+          [ ] review error log 92
+          [ ] check dependency versions 113
+          [-] verify proposed fix
+            [ ] check test setup 65
+            [ ] inspect failing assertion 39
+            [ ] read request handler 90
+          [ ] check test setup 53
+          [ ] check edge case 22
+        [-] investigate failing test
+          [ ] check dependency versions 4
+          [ ] inspect return value 3
+          [ ] inspect return value 5
+          [ ] run focused test 2
+          [-] trace session behavior
+            [ ] run focused test 9
+            [ ] run focused test 13
+            [ ] inspect return value 16
+            [ ] read request handler 11
+            [ ] check edge case 10
+            [ ] inspect failing assertion 14
+            [ ] run regression test 16
+            [ ] inspect return value 20
+          [ ] check test setup 3
+          [ ] check dependency versions 3
+      [ ] run regression test 52
+    [-] check request handling
+      [ ] check test setup 117
+      [ ] check test setup 78
+      [-] trace session behavior
+        [ ] run focused test 117
+        [ ] inspect return value 83
+        [-] isolate regression
+          [ ] compare expected output 84
+          [ ] compare expected output 19
+          [ ] inspect return value 162
+        [ ] check edge case 56
+      [-] verify proposed fix
+        [ ] inspect return value 37
+        [-] inspect error handling
+          [-] inspect error handling
+            [ ] compare expected output 27
+            [ ] run regression test 55
+          [-] trace session behavior
+            [ ] review error log 10
+            [ ] read auth/session.py 30
+            [ ] check dependency versions 11
+            [ ] run regression test 10
+            [ ] compare expected output 18
+            [ ] run focused test 32
+            [ ] inspect return value 13
+          [-] inspect error handling
+            [ ] read request handler 42
+            [ ] inspect failing assertion 27
+            [ ] check test setup 17
+            [ ] read request handler 16
+            [ ] read request handler 19
+            [ ] check test setup 10
+          [ ] read request handler 41
+        [ ] check dependency versions 17
+        [ ] compare expected output 21
+        [ ] compare expected output 8
+        [ ] compare expected output 22
+        [ ] read auth/session.py 15
+      [-] check request handling
+        [ ] inspect return value 21
+        [ ] review error log 24
+        [ ] run regression test 39
+        [ ] read auth/session.py 40
+        [ ] read auth/session.py 30
+        [ ] read request handler 20
+        [ ] check edge case 14
+      [-] inspect error handling
+        [ ] read request handler 17
+        [ ] compare expected output 15
+        [-] isolate regression
+          [-] check request handling
+            [ ] inspect recent changes 11
+            [-] verify proposed fix
+              [ ] review error log 52
+              [ ] check test setup 121
+              [ ] inspect return value 67
+            [ ] inspect failing assertion 3
+            [ ] check edge case 5
+            [ ] check test setup 13
+          [-] trace session behavior
+            [ ] check dependency versions 55
+            [ ] read auth/session.py 23
+            [ ] read auth/session.py 57
+            [ ] check test setup 37
+            [ ] read auth/session.py 24
+            [ ] run focused test 63
+            [ ] run regression test 65
+            [ ] run focused test 5
+          [ ] compare expected output 22
+        [ ] inspect recent changes 25
+        [ ] compare expected output 24
+        [ ] review error log 19
+      [-] investigate failing test
+        [-] review authentication flow
+          [ ] run regression test 95
+          [ ] check dependency versions 21
+          [-] check request handling
+            [ ] run regression test 82
+            [-] check request handling
+              [ ] run regression test 31
+              [ ] run regression test 24
+              [ ] run focused test 19
+              [ ] read request handler 11
+        [ ] check edge case 59
+        [ ] run focused test 127
+      [-] investigate failing test
+        [-] isolate regression
+          [ ] review error log 25
+          [ ] run regression test 19
+          [ ] check dependency versions 34
+          [ ] check test setup 60
+        [ ] read auth/session.py 142
+    [-] verify proposed fix
+      [-] verify proposed fix
+        [ ] run regression test 65
+        [ ] inspect failing assertion 45
+        [ ] inspect return value 108
+      [-] verify proposed fix
+        [ ] inspect failing assertion 20
+        [ ] inspect return value 6
+        [ ] inspect recent changes 6
+        [ ] inspect recent changes 24
+        [-] isolate regression
+          [ ] check test setup 59
+          [ ] check dependency versions 46
+          [ ] review error log 32
+          [ ] inspect return value 52
+          [ ] run focused test 54
+          [ ] read auth/session.py 22
+          [ ] read auth/session.py 38
+          [ ] inspect recent changes 29
+      [-] inspect error handling
+        [-] investigate failing test
+          [ ] inspect recent changes 30
+          [ ] run regression test 47
+          [ ] review error log 54
+          [ ] check edge case 105
+          [ ] read auth/session.py 56
+        [-] check request handling
+          [ ] check edge case 21
+          [ ] review error log 94
+          [ ] review error log 27
+        [-] inspect error handling
+          [ ] read request handler 63
+          [ ] read request handler 53
+          [ ] compare expected output 40
+        [ ] run focused test 161
