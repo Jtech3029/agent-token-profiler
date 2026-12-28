@@ -1,0 +1,15 @@
+[-] fix failing test in auth module
+  [-] review authentication flow
+    [+] check request handling 4,146
+    [+] check cache behavior 3,390
+    [+] isolate regression 3,340
+    [+] trace session behavior 2,043
+  [-] check cache behavior
+    [+] review authentication flow 3,293
+    [+] trace session behavior 4,812
+  [-] trace session behavior
+    [+] verify proposed fix 1,211
+    [+] check request handling 2,174
+    [+] investigate failing test 1,655
+    [+] verify proposed fix 1,252
+  [+] trace session behavior 5,452

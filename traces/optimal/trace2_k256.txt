@@ -1,0 +1,256 @@
+[-] fix failing test in auth module
+  [-] investigate failing test
+    [-] check request handling
+      [-] check request handling
+        [+] verify proposed fix 410
+        [+] inspect error handling 112
+        [+] check cache behavior 291
+        [+] inspect error handling 183
+      [-] verify proposed fix
+        [-] review authentication flow
+          [+] review authentication flow 213
+          [-] review authentication flow
+            [-] check cache behavior
+              [+] inspect error handling 294
+              [+] inspect error handling 308
+            [+] verify proposed fix 177
+            [+] check cache behavior 303
+            [ ] check dependency versions 72
+            [+] check cache behavior 105
+        [-] inspect error handling
+          [+] isolate regression 286
+          [+] verify proposed fix 143
+          [+] check request handling 394
+      [-] investigate failing test
+        [-] investigate failing test
+          [+] verify proposed fix 216
+          [-] check request handling
+            [+] check request handling 253
+            [+] verify proposed fix 176
+            [ ] review error log 18
+        [-] investigate failing test
+          [ ] read request handler 88
+          [ ] inspect return value 33
+          [+] investigate failing test 172
+          [+] investigate failing test 108
+          [+] check request handling 119
+        [+] check cache behavior 393
+        [-] review authentication flow
+          [+] check cache behavior 356
+          [-] review authentication flow
+            [+] verify proposed fix 157
+            [+] review authentication flow 186
+            [+] trace session behavior 252
+            [ ] check edge case 143
+    [-] check cache behavior
+      [-] check request handling
+        [ ] check dependency versions 65
+        [+] check request handling 136
+        [ ] check edge case 31
+        [ ] inspect recent changes 14
+        [ ] check dependency versions 24
+        [ ] run regression test 49
+        [-] inspect error handling
+          [ ] check dependency versions 57
+          [+] investigate failing test 212
+          [ ] inspect failing assertion 110
+          [+] check request handling 181
+          [ ] compare expected output 57
+          [ ] inspect failing assertion 142
+          [ ] compare expected output 93
+      [+] investigate failing test 406
+      [-] review authentication flow
+        [+] check request handling 210
+        [-] verify proposed fix
+          [+] isolate regression 339
+          [+] inspect error handling 236
+          [+] inspect error handling 194
+        [+] check request handling 192
+        [+] check request handling 382
+      [+] check cache behavior 297
+    [-] check request handling
+      [-] check request handling
+        [+] verify proposed fix 421
+        [+] review authentication flow 269
+        [+] inspect error handling 179
+        [+] review authentication flow 395
+        [+] verify proposed fix 495
+      [-] review authentication flow
+        [+] isolate regression 389
+        [+] review authentication flow 243
+        [+] check request handling 233
+        [-] check cache behavior
+          [ ] check edge case 17
+          [ ] compare expected output 36
+          [ ] read request handler 27
+          [-] verify proposed fix
+            [+] review authentication flow 257
+            [+] inspect error handling 235
+            [ ] inspect recent changes 55
+          [ ] check edge case 50
+          [ ] check edge case 22
+        [+] check request handling 266
+        [+] inspect error handling 160
+        [+] inspect error handling 303
+      [-] trace session behavior
+        [+] check cache behavior 446
+        [+] isolate regression 154
+        [+] trace session behavior 290
+        [ ] check test setup 148
+        [+] check request handling 135
+        [+] check cache behavior 176
+        [ ] run focused test 64
+        [+] inspect error handling 574
+      [-] trace session behavior
+        [+] isolate regression 304
+        [+] check cache behavior 174
+        [ ] check dependency versions 117
+        [ ] inspect failing assertion 77
+        [ ] check dependency versions 52
+        [ ] inspect recent changes 84
+      [-] isolate regression
+        [ ] inspect recent changes 81
+        [+] isolate regression 83
+        [+] check request handling 141
+        [ ] read request handler 118
+        [+] review authentication flow 347
+        [+] isolate regression 212
+    [-] verify proposed fix
+      [+] trace session behavior 140
+      [-] check cache behavior
+        [+] isolate regression 110
+        [ ] check test setup 56
+        [ ] run regression test 62
+        [+] trace session behavior 185
+        [ ] inspect failing assertion 122
+        [+] trace session behavior 95
+        [ ] inspect recent changes 76
+      [+] review authentication flow 621
+    [-] check cache behavior
+      [-] check cache behavior
+        [+] check request handling 468
+        [ ] check edge case 34
+        [ ] run regression test 80
+        [ ] read request handler 18
+        [ ] read auth/session.py 56
+      [+] verify proposed fix 241
+      [-] isolate regression
+        [-] check cache behavior
+          [+] review authentication flow 194
+          [+] check cache behavior 254
+          [-] review authentication flow
+            [+] inspect error handling 187
+            [+] verify proposed fix 216
+        [ ] run focused test 87
+        [ ] run focused test 44
+        [ ] inspect failing assertion 28
+        [ ] read request handler 46
+      [ ] check test setup 77
+      [-] isolate regression
+        [+] review authentication flow 224
+        [-] inspect error handling
+          [ ] check test setup 107
+          [+] check cache behavior 119
+          [+] check request handling 88
+          [+] check cache behavior 117
+          [+] inspect error handling 87
+      [+] check request handling 320
+      [-] verify proposed fix
+        [-] trace session behavior
+          [-] review authentication flow
+            [+] investigate failing test 160
+            [ ] read auth/session.py 58
+            [ ] check test setup 66
+            [+] trace session behavior 154
+            [ ] run focused test 68
+            [ ] review error log 104
+          [+] investigate failing test 256
+        [+] review authentication flow 265
+      [-] check request handling
+        [ ] compare expected output 143
+        [ ] inspect failing assertion 146
+        [+] check cache behavior 105
+  [-] trace session behavior
+    [-] inspect error handling
+      [-] verify proposed fix
+        [+] inspect error handling 148
+        [-] review authentication flow
+          [+] check request handling 303
+          [+] verify proposed fix 217
+          [+] check request handling 149
+          [+] trace session behavior 210
+        [-] investigate failing test
+          [+] review authentication flow 195
+          [-] isolate regression
+            [ ] check edge case 50
+            [ ] check edge case 22
+            [+] check cache behavior 153
+            [ ] compare expected output 79
+            [+] review authentication flow 125
+            [ ] run regression test 83
+            [ ] check edge case 33
+            [ ] review error log 24
+        [+] review authentication flow 204
+      [-] isolate regression
+        [ ] compare expected output 7
+        [ ] run focused test 27
+        [-] verify proposed fix
+          [ ] check edge case 58
+          [-] isolate regression
+            [ ] review error log 67
+            [+] check request handling 195
+            [ ] inspect failing assertion 188
+            [ ] run regression test 118
+          [ ] check edge case 53
+          [ ] check edge case 126
+        [ ] check dependency versions 39
+        [ ] read auth/session.py 68
+        [ ] compare expected output 18
+      [-] inspect error handling
+        [+] verify proposed fix 304
+        [+] trace session behavior 186
+        [+] inspect error handling 263
+        [+] check cache behavior 366
+        [+] check request handling 315
+        [-] investigate failing test
+          [+] trace session behavior 188
+          [ ] review error log 92
+          [ ] check dependency versions 113
+          [+] verify proposed fix 194
+          [ ] check test setup 53
+          [ ] check edge case 22
+        [+] investigate failing test 129
+      [ ] run regression test 52
+    [-] check request handling
+      [ ] check test setup 117
+      [ ] check test setup 78
+      [-] trace session behavior
+        [ ] run focused test 117
+        [ ] inspect return value 83
+        [+] isolate regression 265
+        [ ] check edge case 56
+      [+] verify proposed fix 498
+      [+] check request handling 188
+      [-] inspect error handling
+        [ ] read request handler 17
+        [ ] compare expected output 15
+        [-] isolate regression
+          [+] check request handling 272
+          [+] trace session behavior 329
+          [ ] compare expected output 22
+        [ ] inspect recent changes 25
+        [ ] compare expected output 24
+        [ ] review error log 19
+      [-] investigate failing test
+        [+] review authentication flow 283
+        [ ] check edge case 59
+        [ ] run focused test 127
+      [+] investigate failing test 280
+    [-] verify proposed fix
+      [+] verify proposed fix 218
+      [+] verify proposed fix 388
+      [-] inspect error handling
+        [+] investigate failing test 292
+        [+] check request handling 142
+        [+] inspect error handling 156
+        [ ] run focused test 161

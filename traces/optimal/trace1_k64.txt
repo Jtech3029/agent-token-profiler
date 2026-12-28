@@ -1,0 +1,64 @@
+[-] fix failing test in auth module
+  [-] review authentication flow
+    [-] check request handling
+      [+] isolate regression 471
+      [+] inspect error handling 1,224
+      [+] check cache behavior 909
+      [+] verify proposed fix 928
+      [+] verify proposed fix 614
+    [-] check cache behavior
+      [+] investigate failing test 653
+      [+] investigate failing test 925
+      [+] verify proposed fix 1,043
+      [+] investigate failing test 769
+    [-] isolate regression
+      [+] check cache behavior 876
+      [+] investigate failing test 350
+      [+] check cache behavior 702
+      [+] isolate regression 863
+      [+] review authentication flow 549
+    [-] trace session behavior
+      [+] check cache behavior 648
+      [+] review authentication flow 384
+      [+] check request handling 356
+      [+] review authentication flow 655
+  [-] check cache behavior
+    [-] review authentication flow
+      [+] check request handling 1,163
+      [+] investigate failing test 495
+      [-] review authentication flow
+        [+] trace session behavior 182
+        [+] inspect error handling 549
+        [+] investigate failing test 468
+        [+] check request handling 436
+    [-] trace session behavior
+      [+] isolate regression 957
+      [-] trace session behavior
+        [+] verify proposed fix 327
+        [+] investigate failing test 602
+        [+] check request handling 289
+        [+] review authentication flow 266
+        [+] isolate regression 378
+      [+] investigate failing test 1,179
+      [+] review authentication flow 814
+  [-] trace session behavior
+    [+] verify proposed fix 1,211
+    [-] check request handling
+      [+] check request handling 651
+      [+] verify proposed fix 511
+      [+] check request handling 1,012
+    [-] investigate failing test
+      [+] trace session behavior 436
+      [+] trace session behavior 345
+      [+] isolate regression 371
+      [+] investigate failing test 503
+    [+] verify proposed fix 1,252
+  [-] trace session behavior
+    [-] check cache behavior
+      [+] inspect error handling 747
+      [+] check request handling 1,161
+      [+] investigate failing test 446
+    [+] review authentication flow 1,778
+    [-] trace session behavior
+      [+] isolate regression 764
+      [+] check cache behavior 556

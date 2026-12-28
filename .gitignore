@@ -1,0 +1,9 @@
+build/
+a.out
+token_profiler
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\section*{Definition}
+\[
+f(v, j) = \text{minimum } \Phi \text{ over } v\text{'s subtree, using at most } j \text{ lines below } v \text{ (not counting } v\text{'s own line)}
+\]
+
+\section*{Recurrence}
+\[
+\text{Leaf:} \quad f(v, j) = s(v)^2 \quad \text{for all } j
+\]
+\[
+\text{One child } u: \quad
+f(v, j) =
+\begin{cases}
+s(v)^2 & j < 1 \\
+\min\big(s(v)^2,\ f(u,\, j-1)\big) & j \ge 1
+\end{cases}
+\]
+\[
+\text{Two children } u_1, u_2: \quad
+f(v, j) =
+\begin{cases}
+s(v)^2 & j < 2 \\[4pt]
+\min\Big(s(v)^2,\ \displaystyle\min_{0 \le i \le j-2} \big[f(u_1,\, i) + f(u_2,\, j-i-2)\big]\Big) & j \ge 2
+\end{cases}
+\]
+
+\textbf{Answer:} $f(r, k-1)$. $r$'s own line counts toward the $k$ lines.
+
+\section*{Runtime}
+The table is $m \times k$. Fill it bottom-up with a post-order traversal, so every child is done before its parent. The traversal itself is $O(m)$.
+\begin{itemize}
+  \item \textbf{Leaf:} $O(1)$ per entry.
+  \item \textbf{One child:} $O(1)$ per entry, so $O(k)$ per node.
+  \item \textbf{Two children:} each entry scans $i$ from $0$ to $j-2$, and $j \le k$, so $O(k)$ per entry and $O(k^2)$ per node.
+\end{itemize}
+Over $m$ nodes the total is $O(mk^2)$.
+
+\section*{Correctness}
+\textbf{Claim $P(j)$:} For every node $v$, $f(v, j)$ equals the minimum, over all parent-closed sets $X$ of expanded nodes in $v$'s subtree using at most $j$ lines below $v$, of $\Phi$ of the resulting frontier. Call this minimum $\mathrm{OPT}(v, j)$.
+
+We prove $P(j)$ for all $j$ by strong induction on $j$.
+
+\textbf{Base case ($j = 0$):} With 0 lines, nothing can be expanded, so $v$ is the only frontier node and $\mathrm{OPT}(v, 0) = s(v)^2$. This matches $f(v, 0)$.
+
+\textbf{Inductive hypothesis:} Assume $P(j')$ for every $j' < j$. In the recurrence, every child receives a budget of $j-1$, $i$, or $j-2-i$, and each of these is strictly less than $j$. So every $f(u, \cdot)$ the recurrence uses equals that child's true optimum.
+
+\textbf{Leaves:} A leaf can't be expanded, so $\mathrm{OPT} = s(v)^2$ for every $j$, which matches $f$.
+
+\textbf{DP $\le$ OPT.} Take an optimal summary of $v$'s subtree.
+\begin{itemize}
+  \item \emph{$v$ is not expanded.} Then $\mathrm{OPT} = s(v)^2$. Since $s(v)^2$ is one of the options in the min, $f(v, j) \le s(v)^2 = \mathrm{OPT}$.
+  \item \emph{$v$ is expanded with two children.} The optimal summary gives $u_1$ some $i$ lines and $u_2$ the remaining $j-2-i$. Suppose for contradiction that there is a better summary of $u_1$'s subtree than the optimal summary's part inside it, one using at most $i$ lines with strictly smaller $\Phi$. (WLOG it's $u_1$; the case for $u_2$ is symmetric.) Swap it in.
+  \begin{itemize}
+    \item \emph{$u_2$ is unaffected:} every frontier node lies in exactly one of $u_1$'s or $u_2$'s subtrees, and those subtrees are disjoint.
+    \item \emph{The swap is valid:} it uses at most as many lines as before, and only the part below $v$ changed, so $v$ is still expanded and the summary is still parent-closed.
+    \item \emph{Contradiction:} $\Phi$ is the sum over frontier nodes, so the total $\Phi$ goes down, contradicting optimality.
+  \end{itemize}
+  So each child's part is optimal for its budget, and by the IH its $\Phi$ is $f(u_1, i)$ and $f(u_2, j-2-i)$. That split is one of the options in the min over $i$, so $f(v, j) \le \mathrm{OPT}$.
+  \item \emph{One child:} same argument.
+\end{itemize}
+
+\textbf{DP $\ge$ OPT.} Take whichever option the DP's min picks.
+\begin{itemize}
+  \item \emph{Don't expand:} $X = \emptyset$ is a valid summary. It uses 0 lines, it is trivially parent-closed, and its $\Phi$ is $s(v)^2$.
+  \item \emph{Expand with split $i$:} by the IH, there are summaries $X_1$ achieving $f(u_1, i)$ with at most $i$ lines and $X_2$ achieving $f(u_2, j-2-i)$ with at most $j-2-i$ lines. Let $X = \{v\} \cup X_1 \cup X_2$.
+  \begin{itemize}
+    \item \emph{Parent-closed:} $v \in X$, and $v$ is the parent of the top nodes of $X_1$ and $X_2$.
+    \item \emph{Lines:} at most $2 + i + (j-2-i) = j$.
+    \item \emph{$\Phi$:} the frontiers are disjoint, so $\Phi(X) = f(u_1, i) + f(u_2, j-2-i) = f(v, j)$.
+  \end{itemize}
+\end{itemize}
+In both cases there is a valid summary achieving $f(v, j)$. OPT is the minimum over all valid summaries, so $\mathrm{OPT} \le f(v, j)$.
+
+So $f(v, j) = \mathrm{OPT}(v, j)$, which proves $P(j)$. In particular, $f(r, k-1)$ is the optimal $\Phi$.
+
+\end{document}
